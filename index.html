@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HarmonySpace — Твій гід у гармонійних стосунках</title>
+    <style>
+        :root {
+            --primary: #ff6b81;
+            --secondary: #4ea8de;
+            --bg: #f7f9fc;
+            --card-bg: #ffffff;
+            --text: #2b2d42;
+            --accent: #ffb703;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Блок цитат */
+        .quotes-section {
+            margin: 40px 0;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent);
+        }
+
+        .quotes-section h2 {
+            margin-bottom: 20px;
+            color: var(--text);
+            font-size: 1.6rem;
+        }
+
+        .quote-slider {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #4a4e69;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .quote-author {
+            font-style: normal;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        /* Інтерактивні картки конфліктів */
+        .interactive-instruction {
+            text-align: center;
+            margin: 40px 0 20px 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #5c677d;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Ефект перегортання (Flip card) */
+        .flip-card {
+            background-color: transparent;
+            height: 280px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .flip-card-front {
+            background-color: var(--card-bg);
+            border: 2px solid #e2e8f0;
+        }
+
+        .flip-card-front h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .flip-card-front p {
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #fdfbf7, #f5f7fa);
+            border: 2px solid var(--secondary);
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+
+        .flip-card-back h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .flip-card-back p {
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .badge {
+            background-color: #ffe5ec;
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .hint {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивність */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .flip-card { height: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HarmonySpace 💖</h1>
+        <p>Твій інтерактивний простір для розуміння, вирішення конфліктів та побудови здорових стосунків</p>
+    </header>
+
+    <div class="container">
+        
+        <section class="quotes-section">
+            <h2>✨ Мудрість для серця</h2>
+            <div class="quote-slider" id="quote-box">
+                <p id="quote-text">"Любити — це не означає дивитися один на одного, це означає дивитися в одному напрямку."</p>
+                <p class="quote-author" id="quote-author">— Антуан де Сент-Екзюпері</p>
+            </div>
+        </section>
+
+        <p class="interactive-instruction">💡 Натисни на картку ситуації, щоб дізнатися мудре та екологічне рішення конфлікту!</p>
+
+        <div class="grid">
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="badge">Соцмережі</span>
+                        <h3>Ситуація 1: Лайки колишнім</h3>
+                        <p>Він/вразлива вона активно лайкає або коментує фотографії своїх колишніх у соцмережах, що викликає ревнощі.</p>
+                        <span class="hint">Клікни, щоб розгадати</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>🌱 Рішення:</h3>
+                        <p>Не влаштовуйте шпигунських скандалів. Скажіть через "Я-повідомлення": <i>"Мені неприємно і незатишно, коли я бачу твою активність на сторінках колишніх. Для мене це виглядає як незавершений етап"</i>. Обговоріть та встановіть комфортні для обох межі цифрового простору.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="badge">Час разом</span>
+                        <h3>Ситуація 2: Друзі в пріоритеті</h3>
+                        <p>Хлопець або дівчина постійно скасовує спільні плани в останній момент, щоб провести час зі своєю компанією.</p>
+                        <span class="hint">Клікни, щоб розгадати</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>🌱 Рішення:</h3>
+                        <p>Баланс — ключ до всього. Замість ультиматумів "Або я, або вони", домовтеся про фіксовані дні. Наприклад: п'ятниця — вечір тільки для вас двох, субота — день для друзів окремо. Поважайте свободу один одного, але тримайте слово.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="badge">Комунікація</span>
+                        <h3>Ситуація 3: Гра в мовчанку</h3>
+                        <p>Після сварки один із партнерів повністю ігнорує іншого, закривається в собі (так званий "ігнор" або бойкот).</p>
+                        <span class="hint">Клікни, щоб розгадати</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>🌱 Рішення:</h3>
+                        <p>Мовчанка руйнує довіру. Якщо вам потрібен час охолонути, скажіть прямо: <i>"Я зараз занадто емоційний(-а), мені треба годину, щоб заспокоїтись, і ми обов'язково поговоримо"</i>. Не використовуйте тишу як покарання.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="badge">Ревнощі</span>
+                        <h3>Ситуація 4: Тотальний контроль</h3>
+                        <p>Один із пари вимагає паролі від телефону, перевіряє приватні листування та вимагає звіту за кожен крок.</p>
+                        <span class="hint">Клікни, щоб розгадати</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>🌱 Рішення:</h3>
+                        <p>Особисті кордони мають бути недоторканними. Перевірка телефону не лікує ревнощі, а поглиблює підозри. Поясніть, що довіра — це основа стосунків: <i>"Я люблю тебе, але мій телефон — це мій особистий простір. Давай знайдемо причину, чому ти мені не довіряєш"</i>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="badge">Підтримка</span>
+                        <h3>Ситуація 5: Знецінення хобі</h3>
+                        <p>Він вважає її захоплення (наприклад, танці чи макіяж) дурницями, або вона висміює його комп'ютерні ігри/спорт.</p>
+                        <span class="hint">Клікни, щоб розгадати</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>🌱 Рішення:</h3>
+                        <p>Вам не обов'язково розділяти всі хобі світу, але поважати інтереси партнера — критично. Замість критики спробуйте хоча б раз заглибитися у хобі половинки або просто підтримайте фразою: <i>"Я бачу, як це важливо для тебе, і я радий(-а), що це приносить тобі задоволення"</i>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="badge">Гроші</span>
+                        <h3>Ситуація 6: Хто платить на побаченні?</h3>
+                        <p>Виникає незручність або навіть розбіжності під час оплати рахунку в кафе чи квитків у кіно.</p>
+                        <span class="hint">Клікни, щоб розгадати</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>🌱 Рішення:</h3>
+                        <p>Часи змінюються, і фінансові очікування варто обговорювати "на березі". Нормально, коли платить той, хто запросив, або коли ви ділите рахунок навпіл (50/50). Головне — щиро запитати перед замовленням: <i>"Як нам краще розрахуватися сьогодні, щоб усім було комфортно?"</i>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="badge">Минуле</span>
+                        <h3>Ситуація 7: Порівняння з колишніми</h3>
+                        <p>Під час розмови прослизають фрази: "А от мій колишній дарував...", "А моя колишня так не робила".</p>
+                        <span class="hint">Клікни, щоб розгадати</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>🌱 Рішення:</h3>
+                        <p>Ніколи не порівнюйте теперішнього партнера з минулим досвідом — це б'є по самооцінці. Якщо вам чогось не вистачає, попросіть про це прямо: <i>"Мені б дуже хотілося, щоб ми частіше робили сюрпризи один одному"</i>, без згадок про "привидів минулого".</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="badge">Увага</span>
+                        <h3>Ситуація 8: Залежність від гаджетів</h3>
+                        <p>На побаченні один із партнерів постійно "сидить" у телефоні, гортає стрічку TikTok чи відповідає іншим.</p>
+                        <span class="hint">Клікни, щоб розгадати</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>🌱 Рішення:</h3>
+                        <p>Впровадьте правило "Свідомого часу". Домовтеся: коли ви разом у кафе чи гуляєте, телефони залишаються в кишенях/сумках, окрім екстрених дзвінків. Покажіть, що жива людина перед вами важливіша за віртуальний світ.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="badge">Публічність</span>
+                        <h3>Ситуація 9: Сварки на людях</h3>
+                        <p>З'ясування стосунків, крики та взаємні звинувачення відбуваються при друзях або просто посеред вулиці.</p>
+                        <span class="hint">Клікни, щоб розгадати</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>🌱 Рішення:</h3>
+                        <p>Емоції на людях лише погіршують ситуацію та залучають зайвих свідків. Візьміть паузу. Скажіть тихо: <i>"Давай не будемо влаштовувати сцен зараз. Обговоримо це вдома наодинці"</i>. Бережіть репутацію вашої пари.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="badge">Майбутнє</span>
+                        <h3>Ситуація 10: Різні темпи розвитку</h3>
+                        <p>Один прагне вчитися, будувати плани на майбутній університет/кар'єру, а інший хоче лише гуляти та розважатися.</p>
+                        <span class="hint">Клікни, щоб розгадати</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>🌱 Рішення:</h3>
+                        <p>Важливо надихати один одного, а не тягнути вниз. Спробуйте знайти спільні цілі. Поговоріть про те, якими ви бачите себе за 2-3 роки. Якщо цінності та життєві орієнтири взагалі не збігаються, варто замислитися, чи по дорозі вам далі.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 HarmonySpace. Створено з любов'ю та повагою до твоїх почуттів.</p>
+    </footer>
+
+    <script>
+        // Функція для перегортання карток
+        function toggleFlip(card) {
+            card.classList.toggle('flipped');
+        }
+
+        // Інтерактивна зміна цитат відомих людей
+        const quotes = [
+            { text: "Любити — це не означає дивитися один на одного, це означає дивитися в одному напрямку.", author: "— Антуан де Сент-Екзюпері" },
+            { text: "Здоровий глузд і любов не створені один для одного: коли любов зростає, здоровий глузд утікає.", author: "— Жорж Санд" },
+            { text: "Найбільше щастя в житті — це впевненість, що тебе кохають.", author: "— Віктор Гюго" },
+            { text: "Стосунки — це робота двох людей, які прагнуть зробити один одного щасливішими.", author: "— Невідомий мудрець" },
+            { text: "Поважати простір іншого — це найвища форма прояву любові.", author: "— Ошо" }
+        ];
+
+        let currentQuoteIndex = 0;
+        const quoteTextElem = document.getElementById('quote-text');
+        const quoteAuthorElem = document.getElementById('quote-author');
+
+        function changeQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+            // Легка анімація зникнення
+            quoteTextElem.style.opacity = 0;
+            quoteAuthorElem.style.opacity = 0;
+            
+            setTimeout(() => {
+                quoteTextElem.innerText = `"${quotes[currentQuoteIndex].text}"`;
+                quoteAuthorElem.innerText = quotes[currentQuoteIndex].author;
+                quoteTextElem.style.opacity = 1;
+                quoteAuthorElem.style.opacity = 1;
+            }, 300);
+        }
+
+        // Змінювати цитату кожні 7 секунд
+        setInterval(changeQuote, 7000);
+    </script>
+</body>
+</html>
